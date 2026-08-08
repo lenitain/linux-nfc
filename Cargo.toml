@@ -1,0 +1,57 @@
+[package]
+name = "linux-nfc"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Complete userspace mechanism layer for the Linux kernel NFC subsystem: generic netlink control plane (devices/targets/secure elements/events) plus AF_NFC raw-socket NCI data plane."
+readme = "README.md"
+repository = "https://github.com/lenitain/linux-nfc"
+documentation = "https://docs.rs/linux-nfc"
+keywords = ["nfc", "netlink", "linux", "nci"]
+categories = ["os::linux-apis", "network-programming"]
+authors = ["linux-nfc contributors"]
+
+include = [
+    "Cargo.toml",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "src/",
+    "tests/",
+    "examples/",
+]
+
+[lib]
+name = "linux_nfc"
+path = "src/lib.rs"
+
+[features]
+default = ["std"]
+std = ["dep:libc"]
+
+[dependencies]
+libc = { version = "0.2", optional = true }
+
+[[example]]
+name = "list_devices"
+required-features = ["std"]
+
+[[example]]
+name = "subscribe"
+required-features = ["std"]
+
+[[example]]
+name = "virtual_nci"
+required-features = ["std"]
+
+[[example]]
+name = "nfcsim"
+required-features = ["std"]
+
+[[example]]
+name = "verify_kernel_no_hw"
+required-features = ["std"]
+
+[[example]]
+name = "verify_real_hw"
+required-features = ["std"]
